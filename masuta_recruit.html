@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마스타자동차 | 인사총무 경력사원 채용</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a4fd6;
+    --blue-light: #3b6eff;
+    --sky: #e8f0ff;
+    --gold: #f5c842;
+    --white: #ffffff;
+    --gray: #6b7a99;
+    --light: #f4f7ff;
+    --border: #dce6ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    padding: 64px 24px 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(26,79,214,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(59,110,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 22px;
+    position: relative; z-index: 1;
+    text-transform: uppercase;
+  }
+  .hero-kicker {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(30px, 7vw, 54px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    position: relative; z-index: 1;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 2px;
+    width: 100%; height: 6px;
+    background: var(--gold);
+    opacity: 0.5;
+    z-index: -1;
+    border-radius: 2px;
+  }
+  .hero-desc {
+    font-size: 14px;
+    color: var(--gray);
+    position: relative; z-index: 1;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .badge {
+    background: var(--sky);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 4px;
+  }
+  .badge strong { color: var(--blue); font-weight: 700; }
+
+  /* CONTAINER */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* SECTION */
+  .section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.10s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.20s; }
+  .section:nth-child(6) { animation-delay: 0.25s; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* INFO TABLE */
+  .info-grid {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    background: var(--sky);
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+  }
+  .info-value {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, #e8f0ff, #f0f4ff);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--navy);
+    margin-top: 14px;
+    line-height: 1.8;
+  }
+  .highlight-box p + p { margin-top: 4px; }
+
+  /* LIST */
+  .list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--navy);
+  }
+  .list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* PROCESS */
+  .process {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .step {
+    background: var(--blue);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .arrow {
+    color: var(--blue-light);
+    font-size: 18px;
+    margin: 0 4px;
+    font-weight: 700;
+  }
+
+  /* WELFARE */
+  .welfare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .welfare-box {
+    background: var(--sky);
+    border-radius: 12px;
+    padding: 18px 16px;
+  }
+  .welfare-box h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .welfare-box ul { list-style: none; }
+  .welfare-box ul li {
+    font-size: 13px;
+    color: var(--navy);
+    padding: 3px 0;
+    display: flex; gap: 7px; align-items: flex-start;
+  }
+  .welfare-box ul li::before {
+    content: '✓';
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+
+  /* APPLY */
+  .apply-section {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-top: 20px;
+    color: var(--white);
+    text-align: center;
+  }
+  .apply-section h3 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .apply-section p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 24px;
+  }
+  .apply-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245,200,66,0.4);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .contact-card {
+    background: var(--sky);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .contact-card .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .contact-card .value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .contact-card .sub {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 3px;
+  }
+
+  /* NOTICE */
+  .notice-section {
+    background: #f9faff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 20px;
+  }
+  .notice-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .notice-section p {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .notice-section p:last-child { margin-bottom: 0; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  @media (max-width: 500px) {
+    .welfare-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .section { padding: 24px 18px; }
+    .info-row { grid-template-columns: 90px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">We're Hiring</div>
+  <p class="hero-kicker">마스타자동차 × 잡앤커리어</p>
+  <h1>마스타자동차</h1>
+  <p style="font-size:clamp(30px, 7vw, 54px); font-weight:700; color:var(--blue); position:relative; z-index:1; margin-bottom:10px;">인사총무채용</p>
+  <p class="hero-desc">전국 1,500개 네트워크를 보유한 모빌리티 기업<br>마스타자동차에서 <strong>인사총무 경력사원</strong>을 모집합니다</p>
+  <div class="hero-badges">
+    <span class="badge">서초중앙로 215</span>
+    <span class="badge">월~금 09:00~18:00</span>
+    <span class="badge"><strong>2,800~3,200만원</strong></span>
+    <span class="badge">1년 계약 · 최대 2년 연장</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 회사소개 -->
+  <div class="section">
+    <div class="section-title">Company</div>
+    <p style="font-size:14px; color:#333; line-height:1.9;">
+      <strong>마스타자동차</strong>는 국내 최초 자동차 정비 프랜차이즈 기업으로, 전국 <strong>1,500여 개</strong> 가맹 정비 네트워크를 기반으로 한 종합 모빌리티 서비스 기업입니다.<br><br>
+      경찰청·근로복지공단·국방부 등 주요 공공기관과 쿠팡, 신한카드 등 <strong>150여 개 기업 제휴</strong>를 통해 정비 서비스를 제공하고 있으며, 법인 렌터카·전기차 사업, 호텔·외식 프랜차이즈로 사업 영역을 확장하고 있습니다.
+    </p>
+  </div>
+
+  <!-- 모집개요 -->
+  <div class="section">
+    <div class="section-title">Overview</div>
+    <div class="info-grid">
+      <div class="info-row">
+        <div class="info-label">모집 분야</div>
+        <div class="info-value"><strong>인사총무</strong></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">고용 형태</div>
+        <div class="info-value">잡앤커리어 소속 1년 계약</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">근무지</div>
+        <div class="info-value">서초중앙로 215</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">근무시간</div>
+        <div class="info-value">주 5일 (월~금) 09:00 ~ 18:00</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">급여 조건</div>
+        <div class="info-value"><strong>2,800 ~ 3,200만원</strong> (협의 후 조정)</div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p>📌 업무 평가 및 기업 사정에 따라 <strong>최대 2년까지 연장 가능</strong></p>
+      <p>📌 파견 종료 시 <strong>자체 전환직 전환 가능</strong></p>
+      <p>📌 근무 후 해당 기업명이 기재된 <strong>경력증명서 발급 가능</strong></p>
+    </div>
+  </div>
+
+  <!-- 자격요건 & 우대사항 -->
+  <div class="section">
+    <div class="section-title">Requirements</div>
+    <p style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:10px;">✅ 자격 요건</p>
+    <ul class="list">
+      <li>엑셀 활용 가능자</li>
+      <li>인사 관련 경력 1년 이상</li>
+    </ul>
+    <div class="divider"></div>
+    <p style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:10px;">⭐ 우대 사항</p>
+    <ul class="list">
+      <li>컴퓨터 활용능력 우수자</li>
+      <li>커뮤니케이션 능력 우수자</li>
+    </ul>
+  </div>
+
+  <!-- 주요업무 -->
+  <div class="section">
+    <div class="section-title">Responsibilities</div>
+    <ul class="list">
+      <li>인사관리 및 직원 데이터베이스 유지 및 관리</li>
+      <li>노무관리 및 근로기준법 준수 검토</li>
+      <li>총무 업무 및 사무환경 관리</li>
+      <li>급여 데이터 작성 및 급여관리</li>
+      <li>고객센터 내 사무 지원</li>
+    </ul>
+  </div>
+
+  <!-- 복리후생 -->
+  <div class="section">
+    <div class="section-title">Benefits</div>
+    <div class="welfare-grid">
+      <div class="welfare-box">
+        <h4>잡앤커리어 복리후생</h4>
+        <ul>
+          <li>4대보험 가입</li>
+          <li>연차 제공</li>
+          <li>1년 이상 만근 시 퇴직금 별도</li>
+        </ul>
+      </div>
+      <div class="welfare-box">
+        <h4>기업 복리후생</h4>
+        <ul>
+          <li>마스타자동차 사내 복지</li>
+        </ul>
+        <p style="font-size:11px; color:var(--gray); margin-top:8px;">※ 회사 사정에 따라 변경될 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:14px;">
+      📌 회사 내규에 따라 초과근무 수당이 월 급여에 일부 포함되어 있습니다.
+    </div>
+  </div>
+
+  <!-- 채용절차 -->
+  <div class="section">
+    <div class="section-title">Process</div>
+    <div class="process">
+      <div class="step">서류 전형</div>
+      <div class="arrow">›</div>
+      <div class="step">전화 면접</div>
+      <div class="arrow">›</div>
+      <div class="step">1차 면접</div>
+      <div class="arrow">›</div>
+      <div class="step">처우 협의</div>
+      <div class="arrow">›</div>
+      <div class="step">입사</div>
+    </div>
+  </div>
+
+  <!-- 지원 방법 -->
+  <div class="apply-section">
+    <h3>지원하기</h3>
+    <p>첨부된 이력서 양식 다운로드 후 작성하여 이메일로 발송해 주세요</p>
+    <a class="apply-btn" href="https://drive.google.com/uc?export=download&id=1DqVjvPwnLeVaxb5cqVO_UbxGRBb54X5e" target="_blank">입사지원서 다운로드</a>
+    <br><br>
+    <a class="apply-btn" href="mailto:jobnc@jobnc.co.kr" style="background:rgba(255,255,255,0.15); color:#fff; margin-top:0; font-size:12px; padding:10px 22px;">이력서 제출 jobnc@jobnc.co.kr</a>
+  </div>
+
+  <!-- 추가 안내 -->
+  <div class="section" style="margin-top:20px;">
+    <div class="section-title">상세 안내 받기</div>
+    <p style="font-size:14px; color:#333; line-height:1.9; margin-bottom:16px;">
+      회사 안내 메일을 상세하게 받아보고 싶으시다면 아래 번호로 연락 주세요.<br>
+      <strong>성함 · 이메일 주소 · 받으신 이직 제안 포지션</strong>을 말씀해 주시면 이메일로 추가 안내를 보내드립니다.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="label">담당자</div>
+        <div class="value">태현호 대리</div>
+        <div class="sub">잡앤커리어</div>
+      </div>
+      <div class="contact-card">
+        <div class="label">메일 문의</div>
+        <div class="value">jobnc@jobnc.co.kr</div>
+      </div>
+      <div class="contact-card">
+        <div class="label">유선 문의</div>
+        <div class="value">010-5716-3459</div>
+        <div class="sub">업무시간 09:00~18:00</div>
+      </div>
+      <div class="contact-card">
+        <div class="label">문자 안내</div>
+        <div class="value" style="font-size:12px;">업무용 휴대전화입니다</div>
+        <div class="sub">업무시간 외 문자 남겨주세요 😊</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 유의사항 -->
+  <div class="notice-section">
+    <h3>유의사항 및 안내</h3>
+    <p>• 상기 급여 및 복리후생 등의 채용 조건은 회사 사유에 의해 변경될 수 있습니다.</p>
+    <p>• 당사는 채용 합격 이전에 <strong>계좌번호, 주민등록등본</strong> 제출을 요청하지 않습니다.</p>
+    <p>• 제출한 채용 관련 서류는 채용 여부가 확정된 이후 14일 안에 요청 시 반환 또는 폐기해드립니다.</p>
+    <p>• 기재한 개인정보는 입사 시 인사업무 외 다른 용도로 사용되지 않으며, 지원하신 이력서는 채용 추천을 위해 잡앤커리어 내부 데이터베이스에 저장됩니다.</p>
+    <p>• 채용 추천 비동의 시 인재채용팀으로 연락 부탁드립니다.</p>
+    <p>• 서류전형 합격자 발표 및 면접 전형은 입사지원 시 기입한 연락처로 개별 통보(문자 또는 유선)하며, 전형 방법 및 일정은 업체 사정에 따라 변경될 수 있습니다.</p>
+    <p>• 응시 분야에 적격자가 없는 경우 채용하지 않을 수 있습니다.</p>
+
+    <div class="divider" style="margin:16px 0;"></div>
+
+    <h3>개인정보 보호 및 활용 동의</h3>
+    <p>본 채용건에 최종 제출하신 입사지원서 상의 개인정보는 개인정보 보호법에 의거하여 당사 상시 채용을 위한 용도로만 사용됩니다. 입사지원서 제출 시 당사의 상시 채용 전형 과정에서의 개인정보 활용에 동의한 것으로 간주됩니다.</p>
+    <p>모든 채용 절차는 취업규칙, 근로기준법 및 관련 법규에 따라 진행되고 있으며, 채용절차의 공정화에 관한 법률 제11조 및 개인정보보호법 제21조에 따라 채용 서류의 반환 및 개인정보가 불필요하게 되었을 때는 지체없이 파기합니다.</p>
+
+    <div class="divider" style="margin:16px 0;"></div>
+
+    <h3>채용 서류 반환 안내</h3>
+    <p>본 고지는 채용절차의 공정화에 관한 법률 제11조 제5항에 따른 것으로, 최종합격이 되지 못한 구직자는 최종합격 발표일로부터 <strong>180일 이내</strong>에 제출한 채용 서류의 반환을 청구할 수 있습니다.</p>
+    <p>단, 홈페이지 또는 전자우편으로 제출된 경우나 지원자가 자발적으로 제출한 경우는 제외됩니다. 반환 청구를 원하시는 지원자는 인사팀에 문의주시면 절차를 안내드립
